@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+#loveButton {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+#loveButton:hover {
+    background: #ff5252;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.love-text {
+    position: absolute;
+    color: #ff6b6b;
+    font-weight: bold;
+    font-size: 16px;
+    pointer-events: none;
+    opacity: 0;
+    animation: floatUp 3s forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    50% {
+        transform: translate(calc(-50% + var(--x-offset)), calc(-50% - 80px)) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x-offset)), calc(-50% - 160px)) scale(0.8);
+    }
+}
